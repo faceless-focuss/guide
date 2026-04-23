@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Starting, Start Finishing — Muslimah Focus Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:       #0E0C0F;
+  --dark-2:     #1C1820;
+  --dark-3:     #252030;
+  --cream:      #FAF8F4;
+  --cream-2:    #F2EDE4;
+  --cream-3:    #EAE3D8;
+  --pink:       #E8B4B8;
+  --pink-deep:  #C98D93;
+  --pink-soft:  #F5DDE0;
+  --pink-warm:  #FAECED;
+  --text:       #1A1720;
+  --text-mid:   #4A4550;
+  --text-muted: #7A7480;
+  --border:     #DDD8CE;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+.top-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 62px; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(14,12,15,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background .3s, border-color .3s;
+}
+.top-nav.light {
+  background: rgba(250,248,244,0.94);
+  border-bottom-color: var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--pink); letter-spacing: .05em;
+}
+.top-nav.light .nav-logo { color: var(--dark); }
+.nav-cta {
+  background: var(--pink); color: var(--dark);
+  font-size: 13px; font-weight: 600;
+  padding: 8px 22px; border-radius: 100px;
+  text-decoration: none;
+  transition: background .2s, color .2s, opacity .4s, transform .4s;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-6px);
+}
+.nav-cta.visible { opacity: 1; pointer-events: auto; transform: none; }
+.nav-cta:hover { background: var(--pink-deep); color: #fff; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { display: flex; flex-direction: column; gap: 16px; margin: 40px 0; }
+.testi {
+  background: var(--cream-2);
+  border-radius: 18px; padding: 28px 30px;
+}
+.testi-stars { color: var(--pink-deep); font-size: 13px; letter-spacing: 3px; margin-bottom: 12px; display: block; }
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 2.2vw, 20px); font-style: italic;
+  line-height: 1.55; color: var(--dark); margin-bottom: 16px;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--pink-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 700; color: var(--pink-deep); flex-shrink: 0;
+}
+.testi-name { font-size: 14px; font-weight: 500; color: var(--dark); }
+.testi-meta { font-size: 12px; color: var(--text-muted); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--dark);
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  text-align: center;
+  padding: 120px 24px 120px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 55% at 50% 35%, rgba(200,140,150,.13) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(232,180,184,.13);
+  border: 1px solid rgba(232,180,184,.28);
+  color: var(--pink);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  padding: 8px 22px; border-radius: 100px;
+  margin-bottom: 44px;
+  opacity: 0; animation: fadeUp .8s ease .2s forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7.5vw, 80px);
+  font-weight: 700; color: #fff;
+  line-height: 1.09; letter-spacing: -.025em;
+  max-width: 860px;
+  opacity: 0; animation: fadeUp .9s ease .4s forwards;
+}
+.hero-title em { color: var(--pink); font-style: italic; }
+.hero-title .outcome {
+  display: block; margin-top: 12px;
+  font-size: clamp(22px, 3.5vw, 38px);
+  font-weight: 400; font-style: italic;
+  color: rgba(255,255,255,.55);
+  letter-spacing: -.01em;
+}
+.hero-subtitle {
+  margin-top: 32px;
+  font-size: clamp(15px, 1.8vw, 18px);
+  color: rgba(255,255,255,.45);
+  max-width: 520px; line-height: 1.7;
+  opacity: 0; animation: fadeUp .9s ease .6s forwards;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255,255,255,.35);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+}
+.hero-scroll p { margin: 0; text-align: center; }
+.hero-scroll span {
+  display: block;
+  width: 40px; height: 2px;
+  background: var(--pink);
+  border-radius: 2px;
+  animation: pulseLine 2s ease infinite;
+}
+@keyframes pulseLine {
+  0%, 100% { opacity: 1; transform: scaleX(1); }
+  50% { opacity: 0.5; transform: scaleX(0.7); }
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(22px); }
+  to   { opacity:1; transform: none; }
+}
+
+/* ── LAYOUT ── */
+.container      { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+.container-wide { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+.s-80  { padding: 80px 0; }
+.s-100 { padding: 100px 0; }
+
+/* ── LABELS & HEADINGS ── */
+.section-label {
+  display: block; font-size: 11px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--pink-deep); margin-bottom: 18px;
+}
+.serif-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600; color: var(--dark);
+  line-height: 1.18; letter-spacing: -.015em;
+  margin-bottom: 28px;
+}
+.serif-h2 em { font-style: italic; color: var(--pink-deep); }
+
+/* ── PROSE ── */
+.prose p {
+  margin-bottom: 22px; color: var(--text);
+  font-size: 17px; line-height: 1.8;
+}
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { font-weight: 500; color: var(--dark); }
+
+/* ── DREAM BLOCK ── */
+.dream-block {
+  background: var(--dark-2);
+  border-radius: 22px; padding: 56px 52px;
+  position: relative; overflow: hidden;
+}
+.dream-block::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(232,180,184,.09), transparent 70%);
+  pointer-events: none;
+}
+.dream-block p {
+  color: rgba(255,255,255,.72);
+  font-size: 17.5px; line-height: 1.82; margin-bottom: 20px;
+}
+.dream-block p:last-child { margin-bottom: 0; }
+.dream-block strong { color: #fff; font-weight: 500; }
+.dream-highlight {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-style: italic; font-weight: 600;
+  color: var(--pink);
+  border-left: 2px solid var(--pink);
+  padding-left: 22px;
+  margin: 28px 0; line-height: 1.45;
+}
+
+/* ── PULLQUOTE ── */
+.pullquote {
+  background: var(--pink-warm);
+  border-radius: 18px; padding: 36px 40px 36px 48px;
+  margin: 44px 0; position: relative;
+}
+.pullquote::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px; color: var(--pink-deep);
+  line-height: 1;
+  position: absolute; top: 10px; left: 22px;
+  opacity: .35;
+}
+.pullquote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 2.6vw, 25px);
+  font-style: italic; line-height: 1.5;
+  color: var(--dark); margin: 0;
+}
+
+/* ── CHECKLIST ── */
+.checklist {
+  background: var(--cream-2);
+  border-radius: 20px; padding: 40px 44px;
+  margin: 36px 0;
+}
+.checklist h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.4vw, 22px); font-weight: 600;
+  color: var(--dark); margin-bottom: 22px;
+}
+.checklist ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 16px; color: var(--text); line-height: 1.65;
+}
+.checklist li::before {
+  content: '—'; color: var(--pink-deep);
+  font-weight: 600; flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── SALAH GRID ── */
+.salah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px; margin: 28px 0;
+}
+.salah-card {
+  background: var(--cream-3);
+  border-radius: 14px; padding: 18px 14px; text-align: center;
+}
+.salah-card .salah-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--dark); display: block; margin-bottom: 6px;
+}
+.salah-card .salah-desc {
+  font-size: 12px; color: var(--text-mid); line-height: 1.5;
+}
+
+/* ── TOOL BLOCK ── */
+/* No white boxes — use cream-2 tint with left accent only */
+.tool-block {
+  border-left: 3px solid var(--pink);
+  background: var(--cream-2);
+  border-radius: 0 18px 18px 0;
+  padding: 36px 40px;
+  margin: 36px 0; position: relative;
+}
+.tool-number {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--dark);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 14px;
+}
+.tool-block h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 2.8vw, 26px); font-weight: 700;
+  color: var(--dark); margin-bottom: 18px; line-height: 1.3;
+}
+.tool-block p { color: var(--text); margin-bottom: 18px; line-height: 1.75; }
+.tool-block p:last-child { margin-bottom: 0; }
+
+/* ── TOOL STEPS ── */
+.tool-steps { counter-reset: step; list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.tool-steps li {
+  counter-increment: step;
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--cream-3);
+  border-radius: 12px; padding: 15px 18px;
+  font-size: 15.5px; line-height: 1.65; color: var(--text);
+}
+.tool-steps li::before {
+  content: counter(step);
+  background: var(--pink); color: var(--dark);
+  font-size: 11px; font-weight: 700;
+  min-width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── OBJECTIONS ── */
+.objections { display: flex; flex-direction: column; gap: 2px; margin: 36px 0; border-radius: 18px; overflow: hidden; }
+.objection { padding: 24px 28px; background: var(--cream-2); transition: background .2s; }
+.objection:nth-child(even) { background: var(--cream-3); }
+.objection .q {
+  font-weight: 500; color: var(--dark);
+  margin-bottom: 8px; font-size: 16px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.objection .q::before {
+  content: 'Q';
+  background: var(--pink); color: var(--dark);
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 100px;
+  flex-shrink: 0; margin-top: 2px;
+}
+.objection .a { color: var(--text-mid); font-size: 15.5px; line-height: 1.72; }
+
+/* ── RESULTS GRID ── */
+.results-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin: 36px 0;
+}
+.result-card {
+  background: var(--cream-2);
+  border-radius: 16px; padding: 24px 22px;
+  border-top: 2px solid var(--pink);
+}
+.result-card .icon { font-size: 20px; margin-bottom: 10px; display: block; }
+.result-card p { font-size: 15px; line-height: 1.6; color: var(--text); margin: 0; }
+
+/* ── PRODUCT SECTION ── */
+.product-section { background: var(--dark); padding: 100px 0; }
+
+.product-box {
+  background: var(--dark-2);
+  border: 1px solid rgba(232,180,184,.18);
+  border-radius: 28px; padding: 64px 56px;
+  position: relative; overflow: hidden;
+}
+.product-box::after {
+  content: '';
+  position: absolute; bottom: -100px; right: -100px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(232,180,184,.07), transparent 70%);
+  pointer-events: none;
+}
+.product-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4.5vw, 50px); font-weight: 700;
+  color: #fff; line-height: 1.08;
+  letter-spacing: -.025em; margin-bottom: 10px;
+}
+.product-sub { color: rgba(255,255,255,.45); font-size: 16px; margin-bottom: 44px; }
+
+/* ── VALUE STACK ── */
+.value-stack {
+  display: flex; flex-direction: column; gap: 0;
+  margin-bottom: 32px; border-radius: 14px; overflow: hidden;
+}
+.value-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; gap: 16px;
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.value-row:last-child { border-bottom: none; }
+.value-name { color: rgba(255,255,255,.75); font-size: 14.5px; line-height: 1.4; flex: 1; }
+.value-price { color: var(--pink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.value-total {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; margin-top: 2px;
+  background: rgba(232,180,184,.08);
+  border: 1px solid rgba(232,180,184,.2);
+  border-radius: 12px;
+}
+.value-total .label { color: rgba(255,255,255,.5); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.value-total .amount { color: rgba(255,255,255,.35); font-size: 14px; text-decoration: line-through; }
+
+/* ── FEATURES ── */
+.features { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
+.feature {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px 20px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+}
+.feature-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--pink); flex-shrink: 0; margin-top: 8px;
+}
+.feature-text h4 { font-weight: 500; color: #fff; font-size: 15px; margin-bottom: 3px; }
+.feature-text p { color: rgba(255,255,255,.42); font-size: 13.5px; line-height: 1.55; margin: 0; }
+
+/* ── CTA AREA ── */
+.cta-area {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  padding-top: 12px;
+}
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--pink); color: var(--dark);
+  font-weight: 700; font-size: 16px;
+  padding: 18px 38px; border-radius: 100px;
+  text-decoration: none; transition: transform .2s, background .2s;
+  letter-spacing: .01em; white-space: nowrap;
+}
+.cta-btn:hover { background: var(--pink-deep); color: #fff; transform: translateY(-2px); }
+.cta-btn svg { width: 16px; height: 16px; transition: transform .2s; }
+.cta-btn:hover svg { transform: translateX(3px); }
+.cta-price { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: #fff; }
+.cta-price span { display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.35); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+
+/* ── URGENCY BAR ── */
+.urgency-bar {
+  background: rgba(232,180,184,.1);
+  border: 1px solid rgba(232,180,184,.2);
+  border-radius: 12px; padding: 14px 20px;
+  margin-top: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.urgency-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pink); flex-shrink: 0;
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .5; transform: scale(.85); }
+}
+.urgency-bar p { color: rgba(255,255,255,.55); font-size: 13.5px; margin: 0; line-height: 1.5; }
+.urgency-bar strong { color: rgba(255,255,255,.8); }
+
+/* ── CLOSING ── */
+.closing { background: var(--cream); padding: 100px 0; text-align: center; }
+.closing h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4.5vw, 46px); font-weight: 600;
+  color: var(--dark); line-height: 1.22;
+  max-width: 600px; margin: 0 auto 22px;
+  letter-spacing: -.015em;
+}
+.closing h2 em { font-style: italic; color: var(--pink-deep); }
+.closing > .container > p {
+  font-size: 17px; color: var(--text-muted);
+  max-width: 460px; margin: 0 auto 44px; line-height: 1.72;
+}
+.closing-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--dark); color: #fff;
+  font-weight: 600; font-size: 16px;
+  padding: 18px 42px; border-radius: 100px;
+  text-decoration: none; transition: transform .2s, background .2s;
+}
+.closing-cta:hover { background: var(--dark-2); transform: translateY(-2px); }
+.closing-footnote {
+  margin-top: 56px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-style: italic;
+  color: var(--text-muted); line-height: 1.9;
+}
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .dream-block { padding: 36px 28px; }
+  .product-box { padding: 40px 28px; }
+  .checklist { padding: 32px 24px; }
+  .tool-block { padding: 28px 24px; }
+  .pullquote { padding: 28px 28px 28px 36px; }
+  .results-grid { grid-template-columns: 1fr; }
+  .salah-grid { grid-template-columns: repeat(2, 1fr); }
+  .cta-area { flex-direction: column; align-items: flex-start; }
+  .cta-btn { width: 100%; justify-content: center; }
+  .hero { padding: 110px 20px 120px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav" id="topNav">
+  <div class="nav-logo">Muslimah Focus Guide</div>
+  <a href="https://app.lava.top/products/566d6e88-48f4-41dc-b1c7-17f1f8c51a72" class="nav-cta">Get the Guide — $27</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-badge">A System for Muslim Women</div>
+  <h1 class="hero-title">
+    Stop Restarting Every Monday —<br>
+    <em>Start Actually Finishing Things</em>
+    <span class="outcome">Even with ADHD. Even with five daily prayers. Even if you've tried everything.</span>
+  </h1>
+  <p class="hero-subtitle">
+    A practical focus system that works around salah, not against it — and delivers results in the first 30 days.
+  </p>
+  <div class="hero-scroll">
+    <span></span>
+    <p>Read on</p>
+  </div>
+</section>
+
+<!-- clean cut: dark hero ends here -->
+<div style="height:8px; background:var(--cream);"></div>
+
+<!-- ══ DREAM STATE ══ -->
+<section class="s-100" style="background:var(--cream);">
+  <div class="container">
+    <div class="dream-block reveal">
+      <span class="section-label" style="color:var(--pink);">Picture This — 30 Days From Now</span>
+      <p>End of the day. You close your laptop.</p>
+      <p>Not with "well, I did <em>something</em> today." Not with that quiet shame of another almost-productive day. But with — <strong>stillness. Real stillness.</strong></p>
+      <p>Fajr happened. Adhkar happened. Three tasks — closed. The project that had been sitting for three months — moved forward. <strong>Today. Not "Monday for sure." Today.</strong></p>
+      <span class="dream-highlight">"You go to sleep thinking not 'tomorrow' — but simply: good."</span>
+      <p>This isn't a motivational poster. This is a specific state that a system leads to. I live in it. And I'm going to tell you how I got there. But first — let's talk honestly about what things look like right now.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN ══ -->
+<section class="s-80" style="background:var(--cream);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">The Sunday Evening Problem</span>
+      <h2 class="serif-h2">I Know How Your <em>Week Ends</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>Evening. You pick up your phone or open your laptop. And you write a list. Again. <em>This time for real.</em> New week, new start, new intention. You even made it pretty — by priority, by day, by hour.</p>
+      <p>Five days pass. You open that list on Friday — and half of it is untouched. That specific half. The important one. The project. The studying. The thing that actually changes your life.</p>
+      <p>And you close the laptop with <em>that</em> feeling. You know the one. Not anger. Not despair. Just a quiet, familiar — <strong>what is wrong with me?</strong></p>
+    </div>
+    <div class="pullquote reveal">
+      <p>The most painful part isn't the unfinished tasks. It's that they walk right next to your religion.</p>
+    </div>
+    <div class="prose reveal">
+      <p>The adhkar you meant to read every morning. The surahs from last Ramadan. The Tahajjud you've been meaning to start "someday." The salah that gets swept away by chaos — and then comes the quiet guilt.</p>
+      <p>You want to be the Muslimah who keeps up with both dunya and akhira. And instead — another restart come Monday. Another "this Ramadan, inshAllah."</p>
+      <p>And the most dangerous part? You start to believe: <em>maybe this just isn't for me. Maybe discipline is for other people.</em></p>
+      <p><strong>Stop right there. That's not true. And I'm about to show you exactly why.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO THIS IS FOR ══ -->
+<section class="s-80" style="background:var(--cream-2);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Before You Continue</span>
+      <h2 class="serif-h2">This Is <em>Specifically</em> for You, If—</h2>
+    </div>
+    <div class="checklist reveal">
+      <ul>
+        <li>You start every week with fire in your eyes and end it with shame at what's left undone</li>
+        <li>You have a goal — a project, studies, a launch, something of your own — and you're putting off exactly <em>that</em> every single day</li>
+        <li>You've tried Atomic Habits, GTD, the Pomodoro technique — and not one system accounted for the fact that you pray five times a day</li>
+        <li>You're smart, faithful, motivated — and still can't understand why you can't see things through</li>
+        <li>Ramadan passes with the same unclosed goals as the one before it</li>
+        <li>You feel guilty not because you're lazy — but because you broke a promise to yourself. Again.</li>
+      </ul>
+    </div>
+    <p class="reveal" style="color:var(--text-muted); margin-top:20px;">If at least three of those are about you — keep reading. The problem is not you. It never was.</p>
+  </div>
+</section>
+
+<!-- ══ STORY ══ -->
+<section class="s-100" style="background:var(--cream);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">My Story</span>
+      <h2 class="serif-h2">My Name Is Kaira. And Until I Was 25, I <em>Never Finished Anything.</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>Literally nothing.</p>
+      <p>I started in beauty and cosmetics. It was growing — but things came up that went against my values. I left. Then crypto. P2P, arbitrage, mining. Lost money. Started again. Lost more. Stayed with trading — not because it was easy, but because I loved thinking. Analyzing, calculating, figuring things out.</p>
+      <p>But trading is work where your brain never switches off. The market doesn't sleep. You don't sleep. And at some point I realized something uncomfortable:</p>
+    </div>
+    <div class="pullquote reveal">
+      <p>Tons of ideas. Zero completed projects. I wasn't finishing anything. At all.</p>
+    </div>
+    <div class="prose reveal">
+      <p>I'd open five tabs and switch between them all day. Start a course — quit on lesson four. Plan a project — a week later it was still an unclosed task in Notion. And on top of everything — ADHD. Not "I'm a little scattered." Real, diagnosed ADHD. My brain physically cannot hold on to one thing for long. It jumps. Always.</p>
+      <p>I thought: <em>this is just my nature. Organization isn't for me. Discipline is for other people.</em></p>
+      <p>That was a lie. Here's how I found out.</p>
+    </div>
+
+    <div class="dream-block reveal" style="margin-top:44px;">
+      <span class="section-label" style="color:var(--pink);">The Turning Point</span>
+      <p>It didn't come through inspiration. Not through another course. <strong>I was just tired.</strong></p>
+      <p>Tired of opening Notion with its beautiful structure — and nothing being closed. Tired of Ramadan passing with the same un-memorized surahs. Tired of that specific feeling at the end of the day: you moved around a lot, you thought a lot — but nothing real got done.</p>
+      <p>I started with one thing. Just one. The Pomodoro Technique — but not as explained online. I adapted it for my life. For salah. For how my brain actually works. First week — nothing dramatic. Second week — I noticed: I was closing tasks. <strong>Actually closing them.</strong></p>
+      <p>Then a second tool. Then a third. And something started to shift.</p>
+      <p>But the most unexpected change wasn't in work. <strong>It was in my religion.</strong> The adhkar that hadn't happened for years — started happening. Surahs began to stick. Salah stopped getting skipped. The consistency in ibadah that had always felt unreachable — arrived.</p>
+      <p>Because chaos doesn't sort between categories. It consumes everything. When structure arrived — there was finally room for all of it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY SYSTEMS FAILED ══ -->
+<section class="s-80" style="background:var(--cream-2);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">The Real Problem</span>
+      <h2 class="serif-h2">Why Everything You've Tried <em>Wasn't Made for You</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>Here's something nobody says out loud: <strong>every productivity system you've tried was written by someone who doesn't pray five times a day.</strong></p>
+      <p>Atomic Habits — James Clear. Great book. Not a single word about salah. GTD — David Allen. Useful system. Doesn't know what Fajr at 5am means. Any planner — built for people with ordinary, linear days.</p>
+      <p>Your day is not linear. You have five stopping points. Five built-in resets. Five moments where everything pauses and you turn to Allah.</p>
+    </div>
+    <div class="salah-grid reveal">
+      <div class="salah-card"><span class="salah-name">Fajr</span><span class="salah-desc">The start. Your most powerful block.</span></div>
+      <div class="salah-card"><span class="salah-name">Dhuhr</span><span class="salah-desc">Midday reset. Stop, pray, refocus.</span></div>
+      <div class="salah-card"><span class="salah-name">Asr</span><span class="salah-desc">The transition. Lighter tasks ahead.</span></div>
+      <div class="salah-card"><span class="salah-name">Maghrib</span><span class="salah-desc">Evening signal. Wind down.</span></div>
+      <div class="salah-card"><span class="salah-name">Isha</span><span class="salah-desc">Closure. Reflect, plan tomorrow.</span></div>
+    </div>
+    <div class="prose reveal">
+      <p>This is not a barrier to productivity. <strong>This is its foundation.</strong> But only when the system is built around it — not against it. You were handed someone else's game. No wonder it didn't work.</p>
+      <p>But there's a second reason. Deeper. <strong>You procrastinate not because of weak willpower — but because the task has no boundary.</strong></p>
+      <p>Your brain sees "work on the project" — and sees fog. Endless. No edges. How long will this take? Unclear. Where to start? Unclear. When is it done? Unclear. Brains avoid fog. That's not weakness — it's instinct. That's why you open your laptop, look at the list — and go wash the dishes.</p>
+    </div>
+    <div class="pullquote reveal">
+      <p>Parkinson's Law: however much time you give a task, that's how long it takes. Give it a day — takes a day. Give it 25 minutes with a clear endpoint — takes 25 minutes.</p>
+    </div>
+    <div class="prose reveal">
+      <p>The problem is not willpower. <strong>The problem is structure. And structure can be changed — starting today.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FREE TOOLS ══ -->
+<section class="s-100" style="background:var(--cream);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Two Tools — Right Now, Free</span>
+      <h2 class="serif-h2">Here's Part of the System. <em>Try It Today.</em></h2>
+      <p style="color:var(--text-muted); line-height:1.72; margin-bottom:0;">I'm giving you two tools from the guide here — because I want you to try them and feel the difference before you decide anything.</p>
+    </div>
+
+    <div class="tool-block reveal">
+      <span class="tool-number">Tool 01</span>
+      <h3>Pomodoro — Adapted for Salah</h3>
+      <p>Classic Pomodoro is 25 minutes of work, 5 minutes rest. Fine in theory. But nobody explains how it works when you pray five times a day.</p>
+      <p><strong>The fix: don't squeeze salah into your Pomodoros. Build your Pomodoros around salah.</strong></p>
+      <div class="salah-grid">
+        <div class="salah-card"><span class="salah-name">After Fajr</span><span class="salah-desc">2–3 Pomodoros. Most important task. Brain is clear, world is quiet.</span></div>
+        <div class="salah-card"><span class="salah-name">After Dhuhr</span><span class="salah-desc">1–2 Pomodoros. Tasks needing focus — but not peak concentration.</span></div>
+        <div class="salah-card"><span class="salah-name">After Asr</span><span class="salah-desc">1 Pomodoro. Admin: messages, planning, lighter work.</span></div>
+        <div class="salah-card"><span class="salah-name">After Maghrib</span><span class="salah-desc">One max. Or none. This time is yours.</span></div>
+      </div>
+      <p><strong>Practical rule:</strong> don't start a Pomodoro if salah is under 20 minutes away. Pray first — then a full unbroken block.</p>
+      <p>Try it right now. One task. Set a 25-minute timer. Just that.</p>
+    </div>
+
+    <div class="tool-block reveal">
+      <span class="tool-number">Tool 02</span>
+      <h3>The "Why Didn't It Work" — 5-Question Breakdown</h3>
+      <p>Most people, when something falls through, do one of two things: move on — or beat themselves up. Neither breaks the pattern. I started doing something different.</p>
+      <p>After every fallen-through plan — five questions. Not for self-criticism. <strong>For diagnostics.</strong></p>
+      <ol class="tool-steps">
+        <li><strong>What exactly didn't happen?</strong> Not "I was unproductive" — but "I didn't open the project document."</li>
+        <li><strong>What got in the way?</strong> Fatigue? Phone? Task too vague? No time?</li>
+        <li><strong>Is this a one-time thing, or a pattern I keep repeating?</strong></li>
+        <li><strong>What will I do differently?</strong> Not "try harder." A concrete change: phone in another room, task broken into steps, timer set.</li>
+        <li><strong>What is my specific action tomorrow morning?</strong> One step. Small. Concrete.</li>
+      </ol>
+      <p style="margin-top:22px;">Try it tonight. One task you didn't do this week. Five questions. See what you find.</p>
+    </div>
+
+    <div class="prose reveal" style="margin-top:12px;">
+      <p>These two tools work. But a system is when all the tools work together — morning structure, a goal written so your brain actually acts on it, 30-day sprints so you're not waiting for January. <strong>That's what's in the guide.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NIYYAH ══ -->
+<section class="s-80" style="background:var(--cream-2);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Faith & Productivity</span>
+      <h2 class="serif-h2">Intention Is Not the Beginning. <em>It's the Foundation.</em></h2>
+    </div>
+    <div class="prose reveal">
+      <p>Here's what I came to understand about niyyah — not as a lecture, but as a practical observation:</p>
+      <p>When an action is backed by an intention connected to something real — the reason behind everything — it takes on a different quality. You're not just "working on yourself." You're building a life that serves Allah.</p>
+      <p>Write your intention. One sentence. Not "I want to be productive." But — for what? For your family? For a project that helps people? For independence? For sadaqah?</p>
+      <p>When motivation falls — and it will — you come back to this. Not to the pretty tracker. To the reason.</p>
+    </div>
+    <div class="pullquote reveal">
+      <p>Real tawakkul isn't "let's wait and see." It's "I'll do everything in my power — and leave the result to Him." This removes anxiety. It's the most powerful source of lasting motivation I know.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OBJECTIONS ══ -->
+<section class="s-80" style="background:var(--cream);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Honest Answers</span>
+      <h2 class="serif-h2">"I've Already Tried Everything. <em>It Doesn't Work for Me."</em></h2>
+    </div>
+    <div class="objections reveal">
+      <div class="objection">
+        <div class="q">I already tried Pomodoro — it didn't help.</div>
+        <div class="a">Because classic Pomodoro doesn't account for praying five times a day, or fatigue after early Fajr, or how your specific brain works. The adaptation isn't an optional extra — it's the difference between "doesn't work" and "works every day."</div>
+      </div>
+      <div class="objection">
+        <div class="q">I don't have time for a system.</div>
+        <div class="a">The system takes 20 minutes a day. Not an hour. And those 20 minutes give back 2–3 hours that currently disappear into feeling busy while getting nothing done.</div>
+      </div>
+      <div class="objection">
+        <div class="q">I need motivation, not a system.</div>
+        <div class="a">Motivation comes after action — not before. You're waiting for the mood to start. But the mood comes from results. Results come from the system. The system starts the cycle. Not the other way around.</div>
+      </div>
+      <div class="objection">
+        <div class="q">What can possibly be worth it in a $27 guide?</div>
+        <div class="a">Seven concrete tools with templates. Not theory — a system tested on myself with ADHD, 24/7 brain, and religion as a real part of life. Apply even two of them and they'll pay back in the first week: in time saved, in tasks closed, in finally moving what's been stuck for months. And $27 is less than one hour of a productivity coach — who won't know what salah is.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESULTS ══ -->
+<section class="s-80" style="background:var(--cream-2);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">30 Days From Now</span>
+      <h2 class="serif-h2">What Concretely <em>Changes</em></h2>
+    </div>
+    <div class="results-grid reveal">
+      <div class="result-card"><span class="icon">✓</span><p>You end days with a <strong>closed</strong> list — not "almost everything."</p></div>
+      <div class="result-card"><span class="icon">✓</span><p>You know why something fell through — and <strong>what exactly</strong> to change.</p></div>
+      <div class="result-card"><span class="icon">✓</span><p>Your day is <strong>built around salah</strong> — not disrupted by it.</p></div>
+      <div class="result-card"><span class="icon">✓</span><p>One goal actually <strong>moving</strong> — not ten forgotten ones.</p></div>
+      <div class="result-card"><span class="icon">✓</span><p>You stop restarting every Monday. You have a <strong>system</strong> — not just a plan.</p></div>
+      <div class="result-card"><span class="icon">☾</span><p>Room for what's been waiting in your <strong>religion</strong> — adhkar, surahs, consistency.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="s-80" style="background:var(--cream);">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Real Results</span>
+      <h2 class="serif-h2">What Happened When <em>They Actually Used It</em></h2>
+    </div>
+    <div class="testimonials">
+
+      <div class="testi reveal">
+        <span class="testi-stars">★★★★★</span>
+        <p class="testi-text">"I had a list of 11 things I'd been 'about to do' for over a year. I used the sprint method and the breakdown questions together — and in three weeks I crossed off four of them. Including the one I'd been scared to start for eight months."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">F</div>
+          <div>
+            <div class="testi-name">Fatimah R.</div>
+            <div class="testi-meta">Freelance designer · UK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <span class="testi-stars">★★★★★</span>
+        <p class="testi-text">"I almost didn't buy it because I thought $27 was too cheap to actually be useful. I was wrong. The Pomodoro-around-salah idea alone changed my whole week. I used to lose focus completely after Dhuhr. Now I plan for it — and the afternoon actually works."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Aisha M.</div>
+            <div class="testi-meta">Masters student · Canada</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <span class="testi-stars">★★★★★</span>
+        <p class="testi-text">"I have two kids under four and a part-time job. The morning template — even in a shorter version — gave me the first 40 minutes of my day back. I memorized three surahs I'd wanted to learn since forever. That honestly made me cry."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">N</div>
+          <div>
+            <div class="testi-name">Nour K.</div>
+            <div class="testi-meta">Mom & online seller · UAE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <span class="testi-stars">★★★★★</span>
+        <p class="testi-text">"The 5-question breakdown is something I now do every single night. I realized I keep failing the same task because I always schedule it right after Asr when I'm tired. Moved it to after Fajr. Done in two days. It sounds so simple — but nobody ever told me this."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">Z</div>
+          <div>
+            <div class="testi-name">Zahra O.</div>
+            <div class="testi-meta">Marketing professional · US</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCT ══ -->
+<section class="product-section" id="get-guide">
+  <div class="container">
+    <div class="product-box reveal">
+      <span class="section-label" style="color:var(--pink);">The Guide</span>
+      <h2 class="product-title">Stop Starting,<br>Start Finishing</h2>
+      <p class="product-sub">18-page focus system for Muslimahs. Seven tools. Templates included. Ready to use today.</p>
+
+      <!-- VALUE STACK -->
+      <div class="value-stack">
+        <div class="value-row"><span class="value-name">Pomodoro Adapted for Salah — daily schedule template</span><span class="value-price">$37</span></div>
+        <div class="value-row"><span class="value-name">5-Question Breakdown — why-it-didn't-work diagnostic</span><span class="value-price">$27</span></div>
+        <div class="value-row"><span class="value-name">SMARTER Goal Framework — template + examples</span><span class="value-price">$27</span></div>
+        <div class="value-row"><span class="value-name">30-Day Sprint System — full planning template</span><span class="value-price">$37</span></div>
+        <div class="value-row"><span class="value-name">The 20-Minute Rule — one question, one action</span><span class="value-price">$27</span></div>
+        <div class="value-row"><span class="value-name">30-Day Habit Tracker — with Day 4 rescue protocol</span><span class="value-price">$27</span></div>
+        <div class="value-row"><span class="value-name">Morning Template — Fajr to first task, step by step</span><span class="value-price">$27</span></div>
+      </div>
+      <div class="value-total">
+        <span class="label">Total value</span>
+        <span class="amount">$189</span>
+      </div>
+
+      <div class="cta-area" style="margin-top:36px;">
+        <a href="https://app.lava.top/products/566d6e88-48f4-41dc-b1c7-17f1f8c51a72" class="cta-btn">
+          Get the Guide
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <div class="cta-price">
+          $27
+          <span>one-time · yours forever</span>
+        </div>
+      </div>
+
+      <div class="urgency-bar">
+        <div class="urgency-dot"></div>
+        <p>This price is intentionally low — it's the entry point. <strong>Grab it before I change it.</strong> You can read through in one sitting and start the same day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLOSING ══ -->
+<section class="closing">
+  <div class="container">
+    <h2 class="reveal">This Is Your Moment.<br><em>Or It Isn't.</em></h2>
+    <p class="reveal">You can close this page. Return to the Monday list. Start again next week. That's your right.</p>
+    <p class="reveal">But if you read this far — something resonated. You're tired enough to do something differently. And $27 is not the question. The question is: do you want next Ramadan to be different from this one?</p>
+    <a href="https://app.lava.top/products/566d6e88-48f4-41dc-b1c7-17f1f8c51a72" class="closing-cta reveal">
+      Get the Guide — $27
+    </a>
+    <div class="closing-footnote reveal">
+      Everything is by the permission of Allah.<br>
+      Your job is to do the work. The results are with Him.
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav CTA — appears when product section enters viewport
+  const navCta = document.querySelector('.nav-cta');
+  const productSection = document.getElementById('get-guide');
+  const ctaObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      navCta.classList.toggle('visible', e.isIntersecting || window.scrollY > productSection.offsetTop - 200);
+    });
+  }, { threshold: 0, rootMargin: '0px 0px 0px 0px' });
+  ctaObserver.observe(productSection);
+
+  // Nav background swap (dark hero → light content)
+  const nav = document.getElementById('topNav');
+  const heroEl = document.querySelector('.hero');
+  window.addEventListener('scroll', () => {
+    const pastHero = window.scrollY > heroEl.offsetHeight - 80;
+    nav.classList.toggle('light', pastHero);
+    // Also show nav CTA once past hero
+    if (window.scrollY > productSection.offsetTop - 300) {
+      navCta.classList.add('visible');
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
